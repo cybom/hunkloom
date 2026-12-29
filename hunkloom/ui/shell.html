@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Hunkloom · Review context</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234938d3'/%3E%3Cpath stroke='white' stroke-width='4' d='M9 6v20M23 6v20M4 16h24'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<defs>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M6 3v12m12-8q0 6-6 6t-6 3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="5" r="3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6q0 5-8 9-8-4-8-9V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM13 3v6h6M8 13h8m-8 4h6"/></symbol>
+<symbol id="i-test" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 14h10"/></symbol>
+</defs></svg>
+<header><div class="wrap head">
+<a href="https://github.com/cybom/hunkloom" class="brand" rel="noreferrer" target="_blank">
+<svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#5844dc"/><g stroke="white" fill="none" stroke-width="3.6" stroke-linecap="round"><path d="M11 9v18M25 9v18M6 16h11l3 4h10"/><path d="M6 22h9m6-8h9" opacity=".64"/></g></svg>Hunkloom</a>
+<span class="divider"></span><span class="muted" data-en="Review workspace" data-zh="代码审阅工作台"></span>
+<div class="push"></div><span id="demo" class="tag" hidden data-en="Sample repo" data-zh="示例仓库"></span>
+<button class="quiet" id="lang">中文</button><button id="help" data-en="How it works" data-zh="使用说明"></button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div>
+<div class="eyebrow"><svg class="ico"><use href="#i-git"/></svg><span id="ref"></span></div>
+<h1 data-en="Review context" data-zh="审阅上下文"></h1></div>
+<div class="actions"><button id="reset"><svg class="ico"><use href="#i-reset"/></svg><span data-en="Reset" data-zh="重置"></span></button>
+<button id="save"><svg class="ico"><use href="#i-save"/></svg><span data-en="Export .md" data-zh="导出 .md"></span></button>
+<button id="copy" class="primary"><svg class="ico"><use href="#i-copy"/></svg><span data-en="Copy prompt" data-zh="复制提示词"></span></button></div></div>
+<div id="query"></div>
+<section class="meter card" aria-label="Budget">
+<div class="usage"><div class="small-title" id="unit"></div><div class="totals"><strong id="used"></strong><span>/</span><span id="limit"></span><small id="percent"></small></div></div>
+<div class="distribution"><div id="bar"></div><div class="legend" id="legend"></div></div>
+<div class="budget"><label for="budget" data-en="Budget" data-zh="预算"></label><output id="remaining"></output>
+<input type="range" min="128" step="1" id="budget">
+<button id="fit" data-en="Refit" data-zh="重选"></button></div>
+</section>
+<div id="notice" role="status"></div>
+<div class="workspace">
+<section class="card files">
+<div class="section-top"><h2 data-en="Files" data-zh="候选文件"></h2><span class="count" id="num"></span>
+<button id="filter" class="quiet push" aria-pressed="false" data-en="Included only" data-zh="仅看已选"></button></div>
+<div class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="search" aria-label="Find a file" autocomplete="off"><kbd>/</kbd></div>
+<div id="files"></div>
+</section>
+<section class="card detail">
+<div class="tabs" id="tabs">
+<button data-tab="file" data-en="File preview" data-zh="文件预览"></button>
+<button data-tab="map" data-en="Impact map" data-zh="影响范围"></button>
+<button data-tab="prompt" data-en="Prompt" data-zh="提示词"></button>
+</div>
+<div id="preview"></div>
+</section>
+</div>
+<footer><svg class="ico"><use href="#i-shield"/></svg><span id="foot"></span><span class="push">Hunkloom · v1.0</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="help-title"><button class="close" aria-label="Close">×</button><h2 id="help-title" data-en="Build a review prompt" data-zh="生成审阅提示词"></h2><div id="explain"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

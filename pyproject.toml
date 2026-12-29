@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hunkloom"
+version = "1.0.0"
+description = "Fit a Git change, its callers and nearby tests into one review prompt."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{ name = "cybom" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["llm", "git", "context", "mcp", "code-review"]
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.8,<1"]
+
+[project.scripts]
+hunkloom = "hunkloom.cli:main"
+
+[project.urls]
+Source = "https://github.com/cybom/hunkloom"
+
+[tool.setuptools]
+packages = ["hunkloom"]
+
+[tool.setuptools.package-data]
+hunkloom = ["ui/*"]
+
+[tool.ruff]
+line-length = 100
